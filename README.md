@@ -1,36 +1,173 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Globalco AI Refund Assistant
 
-## Getting Started
+An AI-powered refund support assistant built with **Next.js** and **Groq Llama 3.3 70B**. The assistant answers customer refund queries by checking order information and the company's refund policy.
 
-First, run the development server:
+## Live Demo
+
+https://globalco-ai-refund.vercel.app/
+
+---
+
+## Features
+
+- AI-powered refund assistant using Groq LLM
+- Order lookup using JSON data
+- Refund approval and rejection based on policy
+- Friendly conversational chat interface
+- Auto scrolling chat
+- Loading state while AI responds
+- Responsive UI
+- GitHub Actions CI
+- Deployed on Vercel
+
+---
+
+## Tech Stack
+
+- Next.js 16
+- React
+- TypeScript
+- Tailwind CSS
+- Groq SDK
+- GitHub Actions
+- Vercel
+
+---
+
+## Project Structure
+
+```
+app/
+ ├── api/
+ │    └── chat/
+ │         └── route.ts
+
+components/
+ ├── ChatBox.tsx
+ └── Message.tsx
+
+data/
+ ├── orders.json
+ └── refund-policy.md
+
+lib/
+ ├── ai.ts
+ └── refund.ts
+```
+
+---
+
+## Installation
+
+Clone the repository
+
+```bash
+git clone https://github.com/AnkitBhagat707/globalco-ai-refund.git
+```
+
+Go into the project
+
+```bash
+cd globalco-ai-refund
+```
+
+Install dependencies
+
+```bash
+npm install
+```
+
+Create an environment file
+
+```
+.env.local
+```
+
+Add your Groq API Key
+
+```env
+GROQ_API_KEY=your_api_key_here
+```
+
+Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Example Questions
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```text
+Can I refund ORD-1001?
 
-## Learn More
+Can I refund ORD-1008?
 
-To learn more about Next.js, take a look at the following resources:
+Can I refund ORD-1010?
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Can I refund ORD-9999?
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## Sample Responses
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Refund Approved
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Refund Approved
+- Order Details
+- Product Details
+- Refund Reason
+
+### Refund Rejected
+
+- Refund Rejected
+- Expired Refund Window
+- Reason for Rejection
+
+### Order Not Found
+
+- Order Not Found
+- User-friendly guidance
+
+---
+
+## Continuous Integration
+
+GitHub Actions automatically
+
+- Install dependencies
+- Build project
+- Verify successful compilation
+
+---
+
+## Deployment
+
+The application is deployed on **Vercel**.
+
+Live URL:
+
+https://globalco-ai-refund.vercel.app/
+
+---
+
+## Future Improvements
+
+- LangGraph Agent Workflow
+- Customer Authentication
+- Database Integration
+- Order History
+- Voice Support
+- Admin Dashboard
+- Conversation Memory
+
+---
+
+## Author
+
+**Ankit Bhagat**
+
+GitHub:
+https://github.com/AnkitBhagat707
