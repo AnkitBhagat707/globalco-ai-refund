@@ -1,16 +1,18 @@
 type Props = {
+  role: "user" | "assistant";
   text: string;
-  isUser: boolean;
 };
 
-export default function Message({ text, isUser }: Props) {
+export default function Message({ role, text }: Props) {
+  const isUser = role === "user";
+
   return (
-    <div className={`flex ${isUser ? "justify-end" : "justify-start"} mb-4`}>
+    <div className={`mb-4 flex ${isUser ? "justify-end" : "justify-start"}`}>
       <div
-        className={`max-w-[75%] rounded-xl px-4 py-3 whitespace-pre-wrap shadow-sm ${
+        className={`max-w-[75%] whitespace-pre-wrap rounded-xl px-4 py-3 shadow-sm ${
           isUser
             ? "bg-blue-600 text-white"
-            : "bg-white border border-gray-300 text-gray-800"
+            : "border border-gray-300 bg-white text-gray-800"
         }`}
       >
         {text}
