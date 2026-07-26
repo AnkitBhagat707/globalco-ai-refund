@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import Message from "./Message";
 
 type ChatMessage = {
@@ -18,6 +18,14 @@ export default function ChatBox() {
       text: "Hello 👋 How can I help you with your refund today?",
     },
   ]);
+
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({
+      behavior: "smooth",
+    });
+  }, [messages, loading]);
 
   async function sendMessage() {
     if (!input.trim() || loading) return;
@@ -95,12 +103,14 @@ export default function ChatBox() {
             text="🤖 Thinking..."
           />
         )}
+
+        <div ref={messagesEndRef} />
       </div>
 
       <div className="flex gap-3 border-t bg-white p-4">
         <input
           type="text"
-          className="flex-1 rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-black"
+          className="flex-1 rounded-lg border border-gray-300 px-4 py-3 text-black placeholder:text-gray-400 outline-none focus:border-black"
           placeholder="Type your question..."
           value={input}
           onChange={(e) => setInput(e.target.value)}
